@@ -115,7 +115,7 @@ Also: XGBoost, LightGBM, Sentence-Transformers, FAISS, NLTK, OpenCV, MediaPipe, 
 
 <img src="https://raw.githubusercontent.com/Nilay132001/Nilay132001/output/snake.svg" width="100%" alt="Contribution graph animation">
 
-<sub>Regenerated daily by a GitHub Actions workflow in this repo, from public GitHub data.</sub>
+<sub>Public activity only, regenerated daily by a GitHub Actions workflow in this repo. The contribution calendar on this page can be higher because it may include private work.</sub>
 
 ## Contact
 

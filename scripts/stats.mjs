@@ -16,12 +16,14 @@ const query = `query($login:String!){ user(login:$login){
 
 const res = await fetch("https://api.github.com/graphql", {
   method: "POST",
+  signal: AbortSignal.timeout(30_000),
   headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
   body: JSON.stringify({ query, variables: { login } }),
 });
 const json = await res.json();
 if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? res.status));
 const u = json.data.user;
+if (!u) throw new Error(`GitHub user "${login}" not found`);
 
 const repos = u.repositories.nodes;
 const stars = repos.reduce((s, r) => s + r.stargazerCount, 0);
@@ -34,9 +36,9 @@ const total = [...langs.values()].reduce((s, l) => s + l.size, 0) || 1;
 const top = [...langs.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 6);
 
 const rows = [
-  ["Contributions (last year)", u.contributionsCollection.contributionCalendar.totalContributions],
-  ["Commits (last year)", u.contributionsCollection.totalCommitContributions],
-  ["Pull requests (last year)", u.contributionsCollection.totalPullRequestContributions],
+  ["Public contributions (last year)", u.contributionsCollection.contributionCalendar.totalContributions],
+  ["Public commits (last year)", u.contributionsCollection.totalCommitContributions],
+  ["Public pull requests (last year)", u.contributionsCollection.totalPullRequestContributions],
   ["Public repositories", u.repositories.totalCount],
   ["Stars earned", stars],
 ];
@@ -47,13 +49,13 @@ const themes = {
   neutral: { bg: "none", border: "#7D8590", fg: "#7D8590", sub: "#7D8590", accent: "#0EA5C6" },
 };
 const font = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 mkdirSync(out, { recursive: true });
 for (const [name, t] of Object.entries(themes)) {
   const stat = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="GitHub statistics">
 <rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-opacity="0.5"/>
-<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.accent}">GitHub activity</text>
+<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.accent}">Public GitHub activity</text>
 ${rows.map(([k, v], i) => `<text x="24" y="${74 + i * 26}" font-size="13" fill="${t.sub}">${esc(k)}</text><text x="396" y="${74 + i * 26}" font-size="13" font-weight="600" fill="${t.accent}" text-anchor="end">${v}</text>`).join("\n")}
 </g></svg>`;
   let x = 24;
