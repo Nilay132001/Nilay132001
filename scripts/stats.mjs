@@ -41,9 +41,10 @@ const rows = [
   ["Stars earned", stars],
 ];
 
+// One theme that reads on both GitHub's light and dark pages (and in PDF export):
+// transparent background and mid-tone colours, instead of <picture> switching on OS appearance.
 const themes = {
-  dark: { bg: "#0B1220", border: "#1E2A44", fg: "#E6EDF3", sub: "#8B98A9", accent: "#22D3EE" },
-  light: { bg: "#F8FAFC", border: "#DCE5EF", fg: "#0B1220", sub: "#475569", accent: "#0891B2" },
+  neutral: { bg: "none", border: "#7D8590", fg: "#7D8590", sub: "#7D8590", accent: "#0EA5C6" },
 };
 const font = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -51,20 +52,20 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 mkdirSync(out, { recursive: true });
 for (const [name, t] of Object.entries(themes)) {
   const stat = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="GitHub statistics">
-<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${t.bg}" stroke="${t.border}"/>
-<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.fg}">GitHub activity</text>
+<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-opacity="0.5"/>
+<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.accent}">GitHub activity</text>
 ${rows.map(([k, v], i) => `<text x="24" y="${74 + i * 26}" font-size="13" fill="${t.sub}">${esc(k)}</text><text x="396" y="${74 + i * 26}" font-size="13" font-weight="600" fill="${t.accent}" text-anchor="end">${v}</text>`).join("\n")}
 </g></svg>`;
   let x = 24;
   const bar = top.map(([n, l]) => { const w = (l.size / total) * 372; const r = `<rect x="${x}" y="54" width="${w}" height="8" fill="${l.color}"/>`; x += w; return r; }).join("");
   const lang = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="Most used languages">
-<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${t.bg}" stroke="${t.border}"/>
+<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${t.bg}" stroke="${t.border}" stroke-opacity="0.5"/>
 <clipPath id="c"><rect x="24" y="54" width="372" height="8" rx="4"/></clipPath>
-<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.fg}">Languages in public repos</text>
+<g ${font}><text x="24" y="38" font-size="16" font-weight="600" fill="${t.accent}">Languages in public repos</text>
 <g clip-path="url(#c)">${bar}</g>
 ${top.map(([n, l], i) => { const cx = 24 + (i % 2) * 196, cy = 98 + Math.floor(i / 2) * 30; return `<circle cx="${cx + 5}" cy="${cy - 4}" r="5" fill="${l.color}"/><text x="${cx + 16}" y="${cy}" font-size="13" fill="${t.fg}">${esc(n)} <tspan fill="${t.sub}">${((l.size / total) * 100).toFixed(1)}%</tspan></text>`; }).join("\n")}
 </g></svg>`;
-  writeFileSync(`${out}/stats-${name}.svg`, stat);
-  writeFileSync(`${out}/languages-${name}.svg`, lang);
+  writeFileSync(`${out}/stats.svg`, stat);
+  writeFileSync(`${out}/languages.svg`, lang);
 }
 console.log("wrote cards to", out);
