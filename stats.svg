@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="GitHub statistics">
+<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="none" stroke="#7D8590" stroke-opacity="0.5"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"><text x="24" y="38" font-size="16" font-weight="600" fill="#0EA5C6">Public GitHub activity</text>
+<text x="24" y="74" font-size="13" fill="#7D8590">Public contributions (last year)</text><text x="396" y="74" font-size="13" font-weight="600" fill="#0EA5C6" text-anchor="end">315</text>
+<text x="24" y="100" font-size="13" fill="#7D8590">Public commits (last year)</text><text x="396" y="100" font-size="13" font-weight="600" fill="#0EA5C6" text-anchor="end">292</text>
+<text x="24" y="126" font-size="13" fill="#7D8590">Public pull requests (last year)</text><text x="396" y="126" font-size="13" font-weight="600" fill="#0EA5C6" text-anchor="end">20</text>
+<text x="24" y="152" font-size="13" fill="#7D8590">Public repositories</text><text x="396" y="152" font-size="13" font-weight="600" fill="#0EA5C6" text-anchor="end">5</text>
+<text x="24" y="178" font-size="13" fill="#7D8590">Stars earned</text><text x="396" y="178" font-size="13" font-weight="600" fill="#0EA5C6" text-anchor="end">1</text>
+</g></svg>
