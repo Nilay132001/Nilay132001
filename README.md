@@ -41,6 +41,16 @@ Billboard management web application, from requirements to delivery.
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+
+### [Shared AI Hub](https://github.com/Nilay132001/shared-ai-hub)
+Local hub for macOS that lets Claude Code, Codex and Cursor share work safely: hand a task from one agent to the next with a verified briefing, one agent per worktree, restorable snapshots, and human approval for risky actions. Includes an MCP server, the `aihub` CLI and a menu-bar app. *Pre-release: built and tested on synthetic data, not yet run live.*
+
+`TypeScript` `Node.js` `Swift` `MCP`
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### [ClaudeGPT Companion](https://github.com/Nilay132001/claudegpt-companion)
