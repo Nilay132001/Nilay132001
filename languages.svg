@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="Most used languages">
+<rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="none" stroke="#7D8590" stroke-opacity="0.5"/>
+<clipPath id="c"><rect x="24" y="54" width="372" height="8" rx="4"/></clipPath>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"><text x="24" y="38" font-size="16" font-weight="600" fill="#0EA5C6">Languages in public repos</text>
+<g clip-path="url(#c)"><rect x="24" y="54" width="254.9104700063604" height="8" fill="#3178c6"/><rect x="278.9104700063604" y="54" width="103.6690178060041" height="8" fill="#F05138"/><rect x="382.5794878123645" y="54" width="6.281870912007898" height="8" fill="#DA5B0B"/><rect x="388.8613587243724" y="54" width="2.790830873022654" height="8" fill="#f1e05a"/><rect x="391.652189597395" y="54" width="1.790447982228804" height="8" fill="#89e051"/><rect x="393.4426375796238" y="54" width="1.406958064492311" height="8" fill="#555555"/></g>
+<circle cx="29" cy="94" r="5" fill="#3178c6"/><text x="40" y="98" font-size="13" fill="#7D8590">TypeScript <tspan fill="#7D8590">68.5%</tspan></text>
+<circle cx="225" cy="94" r="5" fill="#F05138"/><text x="236" y="98" font-size="13" fill="#7D8590">Swift <tspan fill="#7D8590">27.9%</tspan></text>
+<circle cx="29" cy="124" r="5" fill="#DA5B0B"/><text x="40" y="128" font-size="13" fill="#7D8590">Jupyter Notebook <tspan fill="#7D8590">1.7%</tspan></text>
+<circle cx="225" cy="124" r="5" fill="#f1e05a"/><text x="236" y="128" font-size="13" fill="#7D8590">JavaScript <tspan fill="#7D8590">0.8%</tspan></text>
+<circle cx="29" cy="154" r="5" fill="#89e051"/><text x="40" y="158" font-size="13" fill="#7D8590">Shell <tspan fill="#7D8590">0.5%</tspan></text>
+<circle cx="225" cy="154" r="5" fill="#555555"/><text x="236" y="158" font-size="13" fill="#7D8590">C <tspan fill="#7D8590">0.4%</tspan></text>
+</g></svg>
